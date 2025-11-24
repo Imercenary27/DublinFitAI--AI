@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Environmental Quality Predictor</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+    <style>
+        #map { height: 500px; }
+        .container { padding: 20px; }
+        .input-group { margin: 10px 0; }
+        .result-card { 
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            background: #f5f5f5;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Environmental Quality Predictor</h1>
+        
+        <div id="map"></div>
+        
+        <div class="input-group">
+            <button onclick="getLocation()">Use Current Location</button>
+            <span>or</span>
+            <input type="number" step="any" id="lat" placeholder="Latitude">
+            <input type="number" step="any" id="lon" placeholder="Longitude">
+            <button onclick="predict()">Predict</button>
+        </div>
+        
+        <div id="results"></div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+    <script>
+        let map = L.map('map').setView([53.3498, -6.2603], 12);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+        let marker;
+
+        // Click handler for map
+        map.on('click', function(e) {
+            if(marker) map.removeLayer(marker);
+            marker = L.marker(e.latlng).addTo(map);
+            document.getElementById('lat').value = e.latlng.lat;
+            document.getElementById('lon').value = e.latlng.lng;
+        });
+
+        function getLocation() {
+            navigator.geolocation.getCurrentPosition(pos => {
+                document.getElementById('lat').value = pos.coords.latitude;
+                document.getElementById('lon').value = pos.coords.longitude;
+                map.setView([pos.coords.latitude, pos.coords.longitude], 15);
+            });
+        }
+
+        function predict() {
+            const lat = document.getElementById('lat').value;
+            const lon = document.getElementById('lon').value;
+            
+            fetch('/predict_quality', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ lat, lon })
+            })
+            .then(response => response.json())
+            .then(data => {
+                const qualityLabels = {
+                    'good': '✅ Good - Enjoy outdoor activities!',
+                    'better': '⚠️ Better - Moderate conditions',
+                    'bad': '❌ Bad - Consider limiting exposure'
+                };
+                
+                const html = `
+                    <div class="result-card">
+                        <h3>Prediction: ${qualityLabels[data.prediction]}</h3>
+                        <p>Air Quality Index: ${data.features.aqi}</p>
+                        <p>Temperature: ${data.features.temp}°C</p>
+                        <p>Humidity: ${data.features.humidity}%</p>
+                        <p>Predicted Noise Level: ${data.features.noise.toFixed(1)} dB</p>
+                    </div>
+                `;
+                
+                document.getElementById('results').innerHTML = html;
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<head>    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    
+        <script>
+            L_NO_TOUCH = false;
+            L_DISABLE_3D = false;
+        </script>
+    
+    <style>html, body {width: 100%;height: 100%;margin: 0;padding: 0;}</style>
+    <style>#map {position:absolute;top:0;bottom:0;right:0;left:0;}</style>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.6.0/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-1.12.4.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.2.0/js/bootstrap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.6.0/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.2.0/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.2.0/css/bootstrap-theme.min.css"/>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_ce63cf2f1f0b49a5893d301a73cfe900 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+            </style>
+        
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/leaflet.markercluster.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.Default.css"/>
+    <script src="https://cdn.jsdelivr.net/gh/python-visualization/folium@master/folium/templates/leaflet_heat.min.js"></script>
+</head>
+<body>    
+    
+            <div class="folium-map" id="map_ce63cf2f1f0b49a5893d301a73cfe900" ></div>
+        
+</body>
+<script>    
+    
+            var map_ce63cf2f1f0b49a5893d301a73cfe900 = L.map(
+                "map_ce63cf2f1f0b49a5893d301a73cfe900",
+                {
+                    center: [53.35204199375, -6.268192175],
+                    crs: L.CRS.EPSG3857,
+                    zoom: 12,
+                    zoomControl: true,
+                    preferCanvas: false,
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_c465a2e5a1c84368ac4719392a0bff3c = L.tileLayer(
+                "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {"attribution": "Data by \u0026copy; \u003ca href=\"http://openstreetmap.org\"\u003eOpenStreetMap\u003c/a\u003e, under \u003ca href=\"http://www.openstreetmap.org/copyright\"\u003eODbL\u003c/a\u003e.", "detectRetina": false, "maxNativeZoom": 18, "maxZoom": 18, "minZoom": 0, "noWrap": false, "opacity": 1, "subdomains": "abc", "tms": false}
+            ).addTo(map_ce63cf2f1f0b49a5893d301a73cfe900);
+        
+    
+            var marker_cluster_df83421d084c47cb9c0175af691a1a69 = L.markerClusterGroup(
+                {}
+            );
+            map_ce63cf2f1f0b49a5893d301a73cfe900.addLayer(marker_cluster_df83421d084c47cb9c0175af691a1a69);
+        
+    
+            var circle_marker_2a1387d7841a4dcdbea7fc7fbf6e2b13 = L.circleMarker(
+                [53.369864, -6.258966],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_df83421d084c47cb9c0175af691a1a69);
+        
+    
+        var popup_ffd921f90a874c9e95a9651d4a9984a7 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_443c63ee8df148cd88f4e91ed1912d5d = $(`<div id="html_443c63ee8df148cd88f4e91ed1912d5d" style="width: 100.0%; height: 100.0%;"><b>Noise 1</b><br>AQI: 0<br>Temp: 0°C<br>Humidity: 0%<br>Quality: better</div>`)[0];
+            popup_ffd921f90a874c9e95a9651d4a9984a7.setContent(html_443c63ee8df148cd88f4e91ed1912d5d);
+        
+
+        circle_marker_2a1387d7841a4dcdbea7fc7fbf6e2b13.bindPopup(popup_ffd921f90a874c9e95a9651d4a9984a7)
+        ;
+
+        
+    
+    
+            var circle_marker_2b6923f275824154a028428609f5af19 = L.circleMarker(
+                [53.36866, -6.149316],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_df83421d084c47cb9c0175af691a1a69);
+        
+    
+        var popup_b9b901bb0da54ac090b41c7ff67bcfb6 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_16d4fceb3c304c1c81e2e227c174fce9 = $(`<div id="html_16d4fceb3c304c1c81e2e227c174fce9" style="width: 100.0%; height: 100.0%;"><b>Noise 2</b><br>AQI: 0<br>Temp: 0°C<br>Humidity: 0%<br>Quality: better</div>`)[0];
+            popup_b9b901bb0da54ac090b41c7ff67bcfb6.setContent(html_16d4fceb3c304c1c81e2e227c174fce9);
+        
+
+        circle_marker_2b6923f275824154a028428609f5af19.bindPopup(popup_b9b901bb0da54ac090b41c7ff67bcfb6)
+        ;
+
+        
+    
+    
+            var circle_marker_87c446416c8244cbbbef7d244b1023a0 = L.circleMarker(
+                [53.390401, -6.264755],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_df83421d084c47cb9c0175af691a1a69);
+        
+    
+        var popup_82a032b51e4d41459b6336888436f30f = L.popup({"maxWidth": "100%"});
+
+        
+            var html_d2a7fd5d0d9a465aab583f97d6c38d2b = $(`<div id="html_d2a7fd5d0d9a465aab583f97d6c38d2b" style="width: 100.0%; height: 100.0%;"><b>Noise 4</b><br>AQI: 0<br>Temp: 0°C<br>Humidity: 0%<br>Quality: better</div>`)[0];
+            popup_82a032b51e4d41459b6336888436f30f.setContent(html_d2a7fd5d0d9a465aab583f97d6c38d2b);
+        
+
+        circle_marker_87c446416c8244cbbbef7d244b1023a0.bindPopup(popup_82a032b51e4d41459b6336888436f30f)
+        ;
+
+        
+    
+    
+            var circle_marker_67441111793f46e9b856a670787a0b5a = L.circleMarker(
+                [53.346116, -6.321013],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_df83421d084c47cb9c0175af691a1a69);
+        
+    
+        var popup_4c04b786d7d144f2a139c8baacc38ee4 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_8851a57ab51e40c584602c16b96909a2 = $(`<div id="html_8851a57ab51e40c584602c16b96909a2" style="width: 100.0%; height: 100.0%;"><b>Noise 5</b><br>AQI: 0<br>Temp: 0°C<br>Humidity: 0%<br>Quality: better</div>`)[0];
+            popup_4c04b786d7d144f2a139c8baacc38ee4.setContent(html_8851a57ab51e40c584602c16b96909a2);
+        
+
+        circle_marker_67441111793f46e9b856a670787a0b5a.bindPopup(popup_4c04b786d7d144f2a139c8baacc38ee4)
+        ;
+
+        
+    
+    
+            var circle_marker_16aa04d8d53445fea1cc8c861cdad283 = L.circleMarker(
+                [53.323524, -6.247734],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_df83421d084c47cb9c0175af691a1a69);
+        
+    
+        var popup_860bbc192b4340fa869ef1c1e21d972b = L.popup({"maxWidth": "100%"});
+
+        
+            var html_1c07fb3d4f8d4829ae79d43d132c58b6 = $(`<div id="html_1c07fb3d4f8d4829ae79d43d132c58b6" style="width: 100.0%; height: 100.0%;"><b>Noise 7</b><br>AQI: 0<br>Temp: 0°C<br>Humidity: 0%<br>Quality: better</div>`)[0];
+            popup_860bbc192b4340fa869ef1c1e21d972b.setContent(html_1c07fb3d4f8d4829ae79d43d132c58b6);
+        
+
+        circle_marker_16aa04d8d53445fea1cc8c861cdad283.bindPopup(popup_860bbc192b4340fa869ef1c1e21d972b)
+        ;
+
+        
+    
+    
+            var circle_marker_655163ca1b5a4895a1cea330ca242f73 = L.circleMarker(
+                [53.370758, -6.325578],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_df83421d084c47cb9c0175af691a1a69);
+        
+    
+        var popup_34c09030320947b08b544fe2a367fba9 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_6561d739e02d44d7bc2809b31c8f656b = $(`<div id="html_6561d739e02d44d7bc2809b31c8f656b" style="width: 100.0%; height: 100.0%;"><b>Noise 8</b><br>AQI: 0<br>Temp: 0°C<br>Humidity: 0%<br>Quality: better</div>`)[0];
+            popup_34c09030320947b08b544fe2a367fba9.setContent(html_6561d739e02d44d7bc2809b31c8f656b);
+        
+
+        circle_marker_655163ca1b5a4895a1cea330ca242f73.bindPopup(popup_34c09030320947b08b544fe2a367fba9)
+        ;
+
+        
+    
+    
+            var circle_marker_d6baa8ec3a1446af8c6af354ca09c681 = L.circleMarker(
+                [53.346694, -6.272244],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_df83421d084c47cb9c0175af691a1a69);
+        
+    
+        var popup_71dd417b14c14d49a5fac3b07c076bf3 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_c8f4bc9d865e4e78aefee86834392479 = $(`<div id="html_c8f4bc9d865e4e78aefee86834392479" style="width: 100.0%; height: 100.0%;"><b>Noise 11</b><br>AQI: 0<br>Temp: 0°C<br>Humidity: 0%<br>Quality: better</div>`)[0];
+            popup_71dd417b14c14d49a5fac3b07c076bf3.setContent(html_c8f4bc9d865e4e78aefee86834392479);
+        
+
+        circle_marker_d6baa8ec3a1446af8c6af354ca09c681.bindPopup(popup_71dd417b14c14d49a5fac3b07c076bf3)
+        ;
+
+        
+    
+    
+            var circle_marker_8500c93457f641c69f457a5a981075a8 = L.circleMarker(
+                [53.357153, -6.270895],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_df83421d084c47cb9c0175af691a1a69);
+        
+    
+        var popup_42de6eb5df9d4570947cdbfce341b620 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_73cda50a93ef4884ad9dfe9f139cbcfe = $(`<div id="html_73cda50a93ef4884ad9dfe9f139cbcfe" style="width: 100.0%; height: 100.0%;"><b>Noise 12</b><br>AQI: 0<br>Temp: 0°C<br>Humidity: 0%<br>Quality: better</div>`)[0];
+            popup_42de6eb5df9d4570947cdbfce341b620.setContent(html_73cda50a93ef4884ad9dfe9f139cbcfe);
+        
+
+        circle_marker_8500c93457f641c69f457a5a981075a8.bindPopup(popup_42de6eb5df9d4570947cdbfce341b620)
+        ;
+
+        
+    
+    
+            var circle_marker_c0f288602db24da9b63c71b81c9a0e17 = L.circleMarker(
+                [53.357153, -6.270895],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_df83421d084c47cb9c0175af691a1a69);
+        
+    
+        var popup_212059e79bc641a78b6c85513a4ddcc8 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_08df156296eb47c19f5660d0a4578068 = $(`<div id="html_08df156296eb47c19f5660d0a4578068" style="width: 100.0%; height: 100.0%;"><b>Noise 16</b><br>AQI: 0<br>Temp: 0°C<br>Humidity: 0%<br>Quality: better</div>`)[0];
+            popup_212059e79bc641a78b6c85513a4ddcc8.setContent(html_08df156296eb47c19f5660d0a4578068);
+        
+
+        circle_marker_c0f288602db24da9b63c71b81c9a0e17.bindPopup(popup_212059e79bc641a78b6c85513a4ddcc8)
+        ;
+
+        
+    
+    
+            var circle_marker_97881a74b8ef43bfa543666ffaf6c351 = L.circleMarker(
+                [53.346665, -6.272211],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_df83421d084c47cb9c0175af691a1a69);
+        
+    
+        var popup_54bf722162ed4f62877df4325c406b1d = L.popup({"maxWidth": "100%"});
+
+        
+            var html_4888a8df790a4f8cbc70fe02bbabf97b = $(`<div id="html_4888a8df790a4f8cbc70fe02bbabf97b" style="width: 100.0%; height: 100.0%;"><b>Noise 18</b><br>AQI: 0<br>Temp: 0°C<br>Humidity: 0%<br>Quality: better</div>`)[0];
+            popup_54bf722162ed4f62877df4325c406b1d.setContent(html_4888a8df790a4f8cbc70fe02bbabf97b);
+        
+
+        circle_marker_97881a74b8ef43bfa543666ffaf6c351.bindPopup(popup_54bf722162ed4f62877df4325c406b1d)
+        ;
+
+        
+    
+    
+            var circle_marker_debe8bcce5a24384818e0f0de37112ab = L.circleMarker(
+                [53.369847, -6.258945],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_df83421d084c47cb9c0175af691a1a69);
+        
+    
+        var popup_baf7522e51f14b57b6d262bffd85f963 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_fe1c96e18aa84b8093f916f221f30e94 = $(`<div id="html_fe1c96e18aa84b8093f916f221f30e94" style="width: 100.0%; height: 100.0%;"><b>Noise 20</b><br>AQI: 0<br>Temp: 0°C<br>Humidity: 0%<br>Quality: better</div>`)[0];
+            popup_baf7522e51f14b57b6d262bffd85f963.setContent(html_fe1c96e18aa84b8093f916f221f30e94);
+        
+
+        circle_marker_debe8bcce5a24384818e0f0de37112ab.bindPopup(popup_baf7522e51f14b57b6d262bffd85f963)
+        ;
+
+        
+    
+    
+            var circle_marker_8d4d8bebcefb4601bfac158f3721e9b0 = L.circleMarker(
+                [53.3442389, -6.271525],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_df83421d084c47cb9c0175af691a1a69);
+        
+    
+        var popup_0c99fa6c22d745bda12a290cca862e1e = L.popup({"maxWidth": "100%"});
+
+        
+            var html_763bdd49133c4816af5ecbc5ea535501 = $(`<div id="html_763bdd49133c4816af5ecbc5ea535501" style="width: 100.0%; height: 100.0%;"><b>National Air 1</b><br>AQI: 0<br>Temp: 0°C<br>Humidity: 0%<br>Quality: better</div>`)[0];
+            popup_0c99fa6c22d745bda12a290cca862e1e.setContent(html_763bdd49133c4816af5ecbc5ea535501);
+        
+
+        circle_marker_8d4d8bebcefb4601bfac158f3721e9b0.bindPopup(popup_0c99fa6c22d745bda12a290cca862e1e)
+        ;
+
+        
+    
+    
+            var circle_marker_045667a5bd504f40b6e408a4aaaf332b = L.circleMarker(
+                [53.3680667, -6.22785],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_df83421d084c47cb9c0175af691a1a69);
+        
+    
+        var popup_46586347f6cc4a1dab8fdeb1943dd953 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_068f4ce03db2457c9410e2bee674e8f5 = $(`<div id="html_068f4ce03db2457c9410e2bee674e8f5" style="width: 100.0%; height: 100.0%;"><b>National Air 2</b><br>AQI: 0<br>Temp: 0°C<br>Humidity: 0%<br>Quality: better</div>`)[0];
+            popup_46586347f6cc4a1dab8fdeb1943dd953.setContent(html_068f4ce03db2457c9410e2bee674e8f5);
+        
+
+        circle_marker_045667a5bd504f40b6e408a4aaaf332b.bindPopup(popup_46586347f6cc4a1dab8fdeb1943dd953)
+        ;
+
+        
+    
+    
+            var circle_marker_7839bb9624274eddae2020b44a6c2f8a = L.circleMarker(
+                [53.3644417, -6.3489667],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_df83421d084c47cb9c0175af691a1a69);
+        
+    
+        var popup_6cfd59771827415f9a5c32f7877a9494 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_5bdb3c06b5324965bf214cf32641694c = $(`<div id="html_5bdb3c06b5324965bf214cf32641694c" style="width: 100.0%; height: 100.0%;"><b>National Air 3</b><br>AQI: 0<br>Temp: 0°C<br>Humidity: 0%<br>Quality: better</div>`)[0];
+            popup_6cfd59771827415f9a5c32f7877a9494.setContent(html_5bdb3c06b5324965bf214cf32641694c);
+        
+
+        circle_marker_7839bb9624274eddae2020b44a6c2f8a.bindPopup(popup_6cfd59771827415f9a5c32f7877a9494)
+        ;
+
+        
+    
+    
+            var circle_marker_f7f6a7f0b2184831a662ed015ee3e064 = L.circleMarker(
+                [53.390281, -6.305769],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_df83421d084c47cb9c0175af691a1a69);
+        
+    
+        var popup_e67b50286b21411593a41eb6a1312d79 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_77ca12db3d964b05b7dcf0bdb51456c9 = $(`<div id="html_77ca12db3d964b05b7dcf0bdb51456c9" style="width: 100.0%; height: 100.0%;"><b>National Air 4</b><br>AQI: 0<br>Temp: 0°C<br>Humidity: 0%<br>Quality: better</div>`)[0];
+            popup_e67b50286b21411593a41eb6a1312d79.setContent(html_77ca12db3d964b05b7dcf0bdb51456c9);
+        
+
+        circle_marker_f7f6a7f0b2184831a662ed015ee3e064.bindPopup(popup_e67b50286b21411593a41eb6a1312d79)
+        ;
+
+        
+    
+    
+            var circle_marker_9db17cc7ca6c43d2bc57b0056a9cc721 = L.circleMarker(
+                [53.340148, -6.35181],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_df83421d084c47cb9c0175af691a1a69);
+        
+    
+        var popup_8776b539d0804b3487513e7b8e9cbaf5 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_80d5b1fed0ba4482905b12d475447c23 = $(`<div id="html_80d5b1fed0ba4482905b12d475447c23" style="width: 100.0%; height: 100.0%;"><b>National Air 5</b><br>AQI: 0<br>Temp: 0°C<br>Humidity: 0%<br>Quality: better</div>`)[0];
+            popup_8776b539d0804b3487513e7b8e9cbaf5.setContent(html_80d5b1fed0ba4482905b12d475447c23);
+        
+
+        circle_marker_9db17cc7ca6c43d2bc57b0056a9cc721.bindPopup(popup_8776b539d0804b3487513e7b8e9cbaf5)
+        ;
+
+        
+    
+    
+            var circle_marker_314b2adddb4f466d9bc16cfdba10b1ca = L.circleMarker(
+                [53.3362889, -6.3090056],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_df83421d084c47cb9c0175af691a1a69);
+        
+    
+        var popup_f1b617df1c464a9fade0fe5f68f4a64d = L.popup({"maxWidth": "100%"});
+
+        
+            var html_41e3afa65dc84a0b8613ef7cc81ceb69 = $(`<div id="html_41e3afa65dc84a0b8613ef7cc81ceb69" style="width: 100.0%; height: 100.0%;"><b>National Air 6</b><br>AQI: 0<br>Temp: 0°C<br>Humidity: 0%<br>Quality: better</div>`)[0];
+            popup_f1b617df1c464a9fade0fe5f68f4a64d.setContent(html_41e3afa65dc84a0b8613ef7cc81ceb69);
+        
+
+        circle_marker_314b2adddb4f466d9bc16cfdba10b1ca.bindPopup(popup_f1b617df1c464a9fade0fe5f68f4a64d)
+        ;
+
+        
+    
+    
+            var circle_marker_5f1318ace3c742e9b363ebdae9ea0516 = L.circleMarker(
+                [53.3856444, -6.369925],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_df83421d084c47cb9c0175af691a1a69);
+        
+    
+        var popup_495f848d93944c599cc50a970ee0496a = L.popup({"maxWidth": "100%"});
+
+        
+            var html_2af57b9940de4676b09110431ce0e4ac = $(`<div id="html_2af57b9940de4676b09110431ce0e4ac" style="width: 100.0%; height: 100.0%;"><b>National Air 7</b><br>AQI: 0<br>Temp: 0°C<br>Humidity: 0%<br>Quality: better</div>`)[0];
+            popup_495f848d93944c599cc50a970ee0496a.setContent(html_2af57b9940de4676b09110431ce0e4ac);
+        
+
+        circle_marker_5f1318ace3c742e9b363ebdae9ea0516.bindPopup(popup_495f848d93944c599cc50a970ee0496a)
+        ;
+
+        
+    
+    
+            var circle_marker_92210d30262049ad9d8833253cd99e7f = L.circleMarker(
+                [53.2857556, -6.1318222],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_df83421d084c47cb9c0175af691a1a69);
+        
+    
+        var popup_af8a9c404de344fdba95d7392b35f3e6 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_16634e97b3c440218c55cb96535ae11f = $(`<div id="html_16634e97b3c440218c55cb96535ae11f" style="width: 100.0%; height: 100.0%;"><b>National Air 8</b><br>AQI: 0<br>Temp: 0°C<br>Humidity: 0%<br>Quality: better</div>`)[0];
+            popup_af8a9c404de344fdba95d7392b35f3e6.setContent(html_16634e97b3c440218c55cb96535ae11f);
+        
+
+        circle_marker_92210d30262049ad9d8833253cd99e7f.bindPopup(popup_af8a9c404de344fdba95d7392b35f3e6)
+        ;
+
+        
+    
+    
+            var circle_marker_af6040560fde4b0e96bd34df62ceabb3 = L.circleMarker(
+                [53.2805333, -6.3560444],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_df83421d084c47cb9c0175af691a1a69);
+        
+    
+        var popup_a174a7bbff5f425bb540b4930c4ce8e4 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_360087e3416b437db1a8069c9bf007b5 = $(`<div id="html_360087e3416b437db1a8069c9bf007b5" style="width: 100.0%; height: 100.0%;"><b>National Air 9</b><br>AQI: 0<br>Temp: 0°C<br>Humidity: 0%<br>Quality: better</div>`)[0];
+            popup_a174a7bbff5f425bb540b4930c4ce8e4.setContent(html_360087e3416b437db1a8069c9bf007b5);
+        
+
+        circle_marker_af6040560fde4b0e96bd34df62ceabb3.bindPopup(popup_a174a7bbff5f425bb540b4930c4ce8e4)
+        ;
+
+        
+    
+    
+            var circle_marker_362a0bade5804236bb5a149c8d9fc4f6 = L.circleMarker(
+                [53.345707, -6.295775],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_df83421d084c47cb9c0175af691a1a69);
+        
+    
+        var popup_800fcdd7af944035b2175b76fdaa18fc = L.popup({"maxWidth": "100%"});
+
+        
+            var html_564a613c49434bf98a8471a2cbaadae9 = $(`<div id="html_564a613c49434bf98a8471a2cbaadae9" style="width: 100.0%; height: 100.0%;"><b>National Air 10</b><br>AQI: 0<br>Temp: 0°C<br>Humidity: 0%<br>Quality: better</div>`)[0];
+            popup_800fcdd7af944035b2175b76fdaa18fc.setContent(html_564a613c49434bf98a8471a2cbaadae9);
+        
+
+        circle_marker_362a0bade5804236bb5a149c8d9fc4f6.bindPopup(popup_800fcdd7af944035b2175b76fdaa18fc)
+        ;
+
+        
+    
+    
+            var circle_marker_1c480cf083114bc18bcaed2a97a7350e = L.circleMarker(
+                [53.390398, -6.26506],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_df83421d084c47cb9c0175af691a1a69);
+        
+    
+        var popup_e3abb02ed4eb4fe3af9f0cd768a204f6 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_bde432686e00425590fa49c196634eb4 = $(`<div id="html_bde432686e00425590fa49c196634eb4" style="width: 100.0%; height: 100.0%;"><b>DM30-00118</b><br>AQI: 0<br>Temp: 0°C<br>Humidity: 0%<br>Quality: better</div>`)[0];
+            popup_e3abb02ed4eb4fe3af9f0cd768a204f6.setContent(html_bde432686e00425590fa49c196634eb4);
+        
+
+        circle_marker_1c480cf083114bc18bcaed2a97a7350e.bindPopup(popup_e3abb02ed4eb4fe3af9f0cd768a204f6)
+        ;
+
+        
+    
+    
+            var circle_marker_53e48c491a7d4e60915298b2db22c7cd = L.circleMarker(
+                [53.318902, -6.32176],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_df83421d084c47cb9c0175af691a1a69);
+        
+    
+        var popup_07c20f44607f4a26a5468b49d7c41ad1 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_40446012bb9243c186dc8d4755b389dc = $(`<div id="html_40446012bb9243c186dc8d4755b389dc" style="width: 100.0%; height: 100.0%;"><b>Former Local Air 6</b><br>AQI: 0<br>Temp: 0°C<br>Humidity: 0%<br>Quality: better</div>`)[0];
+            popup_07c20f44607f4a26a5468b49d7c41ad1.setContent(html_40446012bb9243c186dc8d4755b389dc);
+        
+
+        circle_marker_53e48c491a7d4e60915298b2db22c7cd.bindPopup(popup_07c20f44607f4a26a5468b49d7c41ad1)
+        ;
+
+        
+    
+    
+            var circle_marker_158ddaa4facf4fc88aec4b42069aade2 = L.circleMarker(
+                [53.369894, -6.259124],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_df83421d084c47cb9c0175af691a1a69);
+        
+    
+        var popup_c3d10f1e59294a1bbecea35b889818b4 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_851c5ea0aff94a06ac6819d3e3925ab7 = $(`<div id="html_851c5ea0aff94a06ac6819d3e3925ab7" style="width: 100.0%; height: 100.0%;"><b>Local Air 2</b><br>AQI: 0<br>Temp: 0°C<br>Humidity: 0%<br>Quality: better</div>`)[0];
+            popup_c3d10f1e59294a1bbecea35b889818b4.setContent(html_851c5ea0aff94a06ac6819d3e3925ab7);
+        
+
+        circle_marker_158ddaa4facf4fc88aec4b42069aade2.bindPopup(popup_c3d10f1e59294a1bbecea35b889818b4)
+        ;
+
+        
+    
+    
+            var circle_marker_8099517a61ec4e75862ad643b434c9b4 = L.circleMarker(
+                [53.390433, -6.26527],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_df83421d084c47cb9c0175af691a1a69);
+        
+    
+        var popup_6bf7011a606741b48e360dbb3df701c5 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_daa3e900137c47479029b3a6b60ab437 = $(`<div id="html_daa3e900137c47479029b3a6b60ab437" style="width: 100.0%; height: 100.0%;"><b>Former Local Air 1</b><br>AQI: 0<br>Temp: 0°C<br>Humidity: 0%<br>Quality: better</div>`)[0];
+            popup_6bf7011a606741b48e360dbb3df701c5.setContent(html_daa3e900137c47479029b3a6b60ab437);
+        
+
+        circle_marker_8099517a61ec4e75862ad643b434c9b4.bindPopup(popup_6bf7011a606741b48e360dbb3df701c5)
+        ;
+
+        
+    
+    
+            var circle_marker_4a998eaa904e4875bf05008e24b798e5 = L.circleMarker(
+                [53.347863, -6.243785],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_df83421d084c47cb9c0175af691a1a69);
+        
+    
+        var popup_b63b6697149d4f209aee6a0201303970 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_904b0c6bf141467fa74515f65f7fef56 = $(`<div id="html_904b0c6bf141467fa74515f65f7fef56" style="width: 100.0%; height: 100.0%;"><b>Local Air 4</b><br>AQI: 0<br>Temp: 0°C<br>Humidity: 0%<br>Quality: better</div>`)[0];
+            popup_b63b6697149d4f209aee6a0201303970.setContent(html_904b0c6bf141467fa74515f65f7fef56);
+        
+
+        circle_marker_4a998eaa904e4875bf05008e24b798e5.bindPopup(popup_b63b6697149d4f209aee6a0201303970)
+        ;
+
+        
+    
+    
+            var circle_marker_1448c67c8ede4dccb6c0383a859b309e = L.circleMarker(
+                [53.390542, -6.202395],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_df83421d084c47cb9c0175af691a1a69);
+        
+    
+        var popup_81b1e85683814d07b4679a9a36ef6344 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_e714515208544600bc2a06fef8f4f83b = $(`<div id="html_e714515208544600bc2a06fef8f4f83b" style="width: 100.0%; height: 100.0%;"><b>Local Air 7</b><br>AQI: 0<br>Temp: 0°C<br>Humidity: 0%<br>Quality: better</div>`)[0];
+            popup_81b1e85683814d07b4679a9a36ef6344.setContent(html_e714515208544600bc2a06fef8f4f83b);
+        
+
+        circle_marker_1448c67c8ede4dccb6c0383a859b309e.bindPopup(popup_81b1e85683814d07b4679a9a36ef6344)
+        ;
+
+        
+    
+    
+            var circle_marker_c4dad6d4dd374e74820fc8d81a5ec2a3 = L.circleMarker(
+                [53.351671, -6.203778],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_df83421d084c47cb9c0175af691a1a69);
+        
+    
+        var popup_071a4d88a540409f800e74f3831dcae7 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_c697391ac7634b459e18912e048a0177 = $(`<div id="html_c697391ac7634b459e18912e048a0177" style="width: 100.0%; height: 100.0%;"><b>National Air 13</b><br>AQI: 0<br>Temp: 0°C<br>Humidity: 0%<br>Quality: better</div>`)[0];
+            popup_071a4d88a540409f800e74f3831dcae7.setContent(html_c697391ac7634b459e18912e048a0177);
+        
+
+        circle_marker_c4dad6d4dd374e74820fc8d81a5ec2a3.bindPopup(popup_071a4d88a540409f800e74f3831dcae7)
+        ;
+
+        
+    
+    
+            var circle_marker_78c6fd59b2874ee8ba441e3fad1ff3c5 = L.circleMarker(
+                [53.341938, -6.214116],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_df83421d084c47cb9c0175af691a1a69);
+        
+    
+        var popup_f8195cdda18d4d65aa46154ef6a99d89 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_6ada1dfc1d304ead84440e5f84e018a9 = $(`<div id="html_6ada1dfc1d304ead84440e5f84e018a9" style="width: 100.0%; height: 100.0%;"><b>National Air 17</b><br>AQI: 0<br>Temp: 0°C<br>Humidity: 0%<br>Quality: better</div>`)[0];
+            popup_f8195cdda18d4d65aa46154ef6a99d89.setContent(html_6ada1dfc1d304ead84440e5f84e018a9);
+        
+
+        circle_marker_78c6fd59b2874ee8ba441e3fad1ff3c5.bindPopup(popup_f8195cdda18d4d65aa46154ef6a99d89)
+        ;
+
+        
+    
+    
+            var circle_marker_e64b44ab01c349188a5e75c76c46b28b = L.circleMarker(
+                [53.322029, -6.267154],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_df83421d084c47cb9c0175af691a1a69);
+        
+    
+        var popup_0eeaef94fc06414e9bbfbd139021b646 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_4742061dae294866bd56d0e54e0c8cbd = $(`<div id="html_4742061dae294866bd56d0e54e0c8cbd" style="width: 100.0%; height: 100.0%;"><b>National Air 22</b><br>AQI: 0<br>Temp: 0°C<br>Humidity: 0%<br>Quality: better</div>`)[0];
+            popup_0eeaef94fc06414e9bbfbd139021b646.setContent(html_4742061dae294866bd56d0e54e0c8cbd);
+        
+
+        circle_marker_e64b44ab01c349188a5e75c76c46b28b.bindPopup(popup_0eeaef94fc06414e9bbfbd139021b646)
+        ;
+
+        
+    
+    
+            var circle_marker_7951cea60a4f4517ab5c74e07655d01b = L.circleMarker(
+                [53.372904, -6.17939],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_df83421d084c47cb9c0175af691a1a69);
+        
+    
+        var popup_ce329d5c2e584e5cbf4652de5d37d97d = L.popup({"maxWidth": "100%"});
+
+        
+            var html_81e80d57cd484abda09079618175ca38 = $(`<div id="html_81e80d57cd484abda09079618175ca38" style="width: 100.0%; height: 100.0%;"><b>National Air 52</b><br>AQI: 0<br>Temp: 0°C<br>Humidity: 0%<br>Quality: better</div>`)[0];
+            popup_ce329d5c2e584e5cbf4652de5d37d97d.setContent(html_81e80d57cd484abda09079618175ca38);
+        
+
+        circle_marker_7951cea60a4f4517ab5c74e07655d01b.bindPopup(popup_ce329d5c2e584e5cbf4652de5d37d97d)
+        ;
+
+        
+    
+    
+            var circle_marker_ae8c6a7710c047318c3ae4c3fc094451 = L.circleMarker(
+                [53.345053, -6.254344],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_df83421d084c47cb9c0175af691a1a69);
+        
+    
+        var popup_c740c11ccc104364b810837b5706e176 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_21daa85d30a04b19846b47986045680c = $(`<div id="html_21daa85d30a04b19846b47986045680c" style="width: 100.0%; height: 100.0%;"><b>National Air 69</b><br>AQI: 0<br>Temp: 0°C<br>Humidity: 0%<br>Quality: better</div>`)[0];
+            popup_c740c11ccc104364b810837b5706e176.setContent(html_21daa85d30a04b19846b47986045680c);
+        
+
+        circle_marker_ae8c6a7710c047318c3ae4c3fc094451.bindPopup(popup_c740c11ccc104364b810837b5706e176)
+        ;
+
+        
+    
+    
+            var circle_marker_eb82fd63ff58417ea8e057d5dda443a4 = L.circleMarker(
+                [53.3699, -6.2591],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_df83421d084c47cb9c0175af691a1a69);
+        
+    
+        var popup_90e3a89700bd408cabde428b735530e4 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_f61b18657b7a4ad38082a181920cc482 = $(`<div id="html_f61b18657b7a4ad38082a181920cc482" style="width: 100.0%; height: 100.0%;"><b>Local Air 2</b><br>AQI: 0<br>Temp: 0°C<br>Humidity: 0%<br>Quality: better</div>`)[0];
+            popup_90e3a89700bd408cabde428b735530e4.setContent(html_f61b18657b7a4ad38082a181920cc482);
+        
+
+        circle_marker_eb82fd63ff58417ea8e057d5dda443a4.bindPopup(popup_90e3a89700bd408cabde428b735530e4)
+        ;
+
+        
+    
+    
+            var circle_marker_c6265e5fe1a247888e1a8c1bb65574c1 = L.circleMarker(
+                [53.3687022, -6.2943],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_df83421d084c47cb9c0175af691a1a69);
+        
+    
+        var popup_383eda9bb7fc41ed88541ee635302a59 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_14bd47ebd99d49afbfcce527bf2d66b9 = $(`<div id="html_14bd47ebd99d49afbfcce527bf2d66b9" style="width: 100.0%; height: 100.0%;"><b>Local Air 11</b><br>AQI: 0<br>Temp: 0°C<br>Humidity: 0%<br>Quality: better</div>`)[0];
+            popup_383eda9bb7fc41ed88541ee635302a59.setContent(html_14bd47ebd99d49afbfcce527bf2d66b9);
+        
+
+        circle_marker_c6265e5fe1a247888e1a8c1bb65574c1.bindPopup(popup_383eda9bb7fc41ed88541ee635302a59)
+        ;
+
+        
+    
+    
+            var circle_marker_465b16080b70488a8bfe56d369a12329 = L.circleMarker(
+                [53.33192, -6.215766],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_df83421d084c47cb9c0175af691a1a69);
+        
+    
+        var popup_42e1b5457e0b44b693372b1343c68caf = L.popup({"maxWidth": "100%"});
+
+        
+            var html_4bc526eed9a04790991c23b46d30347c = $(`<div id="html_4bc526eed9a04790991c23b46d30347c" style="width: 100.0%; height: 100.0%;"><b>Local Air 9</b><br>AQI: 0<br>Temp: 0°C<br>Humidity: 0%<br>Quality: better</div>`)[0];
+            popup_42e1b5457e0b44b693372b1343c68caf.setContent(html_4bc526eed9a04790991c23b46d30347c);
+        
+
+        circle_marker_465b16080b70488a8bfe56d369a12329.bindPopup(popup_42e1b5457e0b44b693372b1343c68caf)
+        ;
+
+        
+    
+    
+            var circle_marker_6434a97c7fbd4e2aaec7fd6e1953c698 = L.circleMarker(
+                [53.357689, -6.287134],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_df83421d084c47cb9c0175af691a1a69);
+        
+    
+        var popup_74989ff01ff64402b461502ac53385e2 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_a9a4164050364abf89f2d7f124f3d348 = $(`<div id="html_a9a4164050364abf89f2d7f124f3d348" style="width: 100.0%; height: 100.0%;"><b>Local Air 10</b><br>AQI: 0<br>Temp: 0°C<br>Humidity: 0%<br>Quality: better</div>`)[0];
+            popup_74989ff01ff64402b461502ac53385e2.setContent(html_a9a4164050364abf89f2d7f124f3d348);
+        
+
+        circle_marker_6434a97c7fbd4e2aaec7fd6e1953c698.bindPopup(popup_74989ff01ff64402b461502ac53385e2)
+        ;
+
+        
+    
+    
+            var circle_marker_6754f9966d964557bfd317fc3d4241df = L.circleMarker(
+                [53.343628, -6.270197],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_df83421d084c47cb9c0175af691a1a69);
+        
+    
+        var popup_d0b236b5736e4d0e9a70fa9efe249720 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_cada5a743af04e0b81aae12d0f3e780c = $(`<div id="html_cada5a743af04e0b81aae12d0f3e780c" style="width: 100.0%; height: 100.0%;"><b>Local Air 5</b><br>AQI: 0<br>Temp: 0°C<br>Humidity: 0%<br>Quality: better</div>`)[0];
+            popup_d0b236b5736e4d0e9a70fa9efe249720.setContent(html_cada5a743af04e0b81aae12d0f3e780c);
+        
+
+        circle_marker_6754f9966d964557bfd317fc3d4241df.bindPopup(popup_d0b236b5736e4d0e9a70fa9efe249720)
+        ;
+
+        
+    
+    
+            var circle_marker_963fea2f0d3a4b3fae13dd702b3a7740 = L.circleMarker(
+                [53.318902, -6.32176],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_df83421d084c47cb9c0175af691a1a69);
+        
+    
+        var popup_4134e2bedb9244439e6664c6bd2cd0b3 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_1cd801ba2e524037baa7c8a94d2085ed = $(`<div id="html_1cd801ba2e524037baa7c8a94d2085ed" style="width: 100.0%; height: 100.0%;"><b>Local Air 6</b><br>AQI: 0<br>Temp: 0°C<br>Humidity: 0%<br>Quality: better</div>`)[0];
+            popup_4134e2bedb9244439e6664c6bd2cd0b3.setContent(html_1cd801ba2e524037baa7c8a94d2085ed);
+        
+
+        circle_marker_963fea2f0d3a4b3fae13dd702b3a7740.bindPopup(popup_4134e2bedb9244439e6664c6bd2cd0b3)
+        ;
+
+        
+    
+    
+            var circle_marker_331f8c5fa687430897faaa99974c4a7a = L.circleMarker(
+                [53.369894, -6.259124],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_df83421d084c47cb9c0175af691a1a69);
+        
+    
+        var popup_a315c4915d904dda8a5f3ba43001c72b = L.popup({"maxWidth": "100%"});
+
+        
+            var html_80943e5817e34c43869e0a1ad284cf20 = $(`<div id="html_80943e5817e34c43869e0a1ad284cf20" style="width: 100.0%; height: 100.0%;"><b>Former Local Air 2</b><br>AQI: 0<br>Temp: 0°C<br>Humidity: 0%<br>Quality: better</div>`)[0];
+            popup_a315c4915d904dda8a5f3ba43001c72b.setContent(html_80943e5817e34c43869e0a1ad284cf20);
+        
+
+        circle_marker_331f8c5fa687430897faaa99974c4a7a.bindPopup(popup_a315c4915d904dda8a5f3ba43001c72b)
+        ;
+
+        
+    
+    
+            var circle_marker_824baccccde54a5e8f3c357657ea50c4 = L.circleMarker(
+                [53.390433, -6.26527],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_df83421d084c47cb9c0175af691a1a69);
+        
+    
+        var popup_39cf002844bb44b79ce2e56e0211337c = L.popup({"maxWidth": "100%"});
+
+        
+            var html_201a6d3adbed4f978c09ed0927f1de9c = $(`<div id="html_201a6d3adbed4f978c09ed0927f1de9c" style="width: 100.0%; height: 100.0%;"><b>Local Air 1</b><br>AQI: 0<br>Temp: 0°C<br>Humidity: 0%<br>Quality: better</div>`)[0];
+            popup_39cf002844bb44b79ce2e56e0211337c.setContent(html_201a6d3adbed4f978c09ed0927f1de9c);
+        
+
+        circle_marker_824baccccde54a5e8f3c357657ea50c4.bindPopup(popup_39cf002844bb44b79ce2e56e0211337c)
+        ;
+
+        
+    
+    
+            var circle_marker_447282a11ddc477189a10ac02e7e0c22 = L.circleMarker(
+                [53.356816, -6.256876],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_df83421d084c47cb9c0175af691a1a69);
+        
+    
+        var popup_61d6f93081444f91943650b546f8df45 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_3a104c81e3dc498fbd60163f4c3fbbfd = $(`<div id="html_3a104c81e3dc498fbd60163f4c3fbbfd" style="width: 100.0%; height: 100.0%;"><b>Local Air 13</b><br>AQI: 0<br>Temp: 0°C<br>Humidity: 0%<br>Quality: better</div>`)[0];
+            popup_61d6f93081444f91943650b546f8df45.setContent(html_3a104c81e3dc498fbd60163f4c3fbbfd);
+        
+
+        circle_marker_447282a11ddc477189a10ac02e7e0c22.bindPopup(popup_61d6f93081444f91943650b546f8df45)
+        ;
+
+        
+    
+    
+            var circle_marker_f0f05e4536104e18baa7c6bb1dfc1e12 = L.circleMarker(
+                [53.333691, -6.350796],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_df83421d084c47cb9c0175af691a1a69);
+        
+    
+        var popup_4220ba757a1048dba3b3d3f14bf0a30c = L.popup({"maxWidth": "100%"});
+
+        
+            var html_3db71d0e57c8409c9901df6db14a5b7b = $(`<div id="html_3db71d0e57c8409c9901df6db14a5b7b" style="width: 100.0%; height: 100.0%;"><b>Local Air 14</b><br>AQI: 0<br>Temp: 0°C<br>Humidity: 0%<br>Quality: better</div>`)[0];
+            popup_4220ba757a1048dba3b3d3f14bf0a30c.setContent(html_3db71d0e57c8409c9901df6db14a5b7b);
+        
+
+        circle_marker_f0f05e4536104e18baa7c6bb1dfc1e12.bindPopup(popup_4220ba757a1048dba3b3d3f14bf0a30c)
+        ;
+
+        
+    
+    
+            var circle_marker_57e3432e87764e3c9a8c1052ff6b2f0e = L.circleMarker(
+                [53.337909, -6.281161],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_df83421d084c47cb9c0175af691a1a69);
+        
+    
+        var popup_8b69be4f2be64bb8ad836f26f54650ad = L.popup({"maxWidth": "100%"});
+
+        
+            var html_3250880ba42c4080b88e8fc45525a4d8 = $(`<div id="html_3250880ba42c4080b88e8fc45525a4d8" style="width: 100.0%; height: 100.0%;"><b>Local Air 8</b><br>AQI: 0<br>Temp: 0°C<br>Humidity: 0%<br>Quality: better</div>`)[0];
+            popup_8b69be4f2be64bb8ad836f26f54650ad.setContent(html_3250880ba42c4080b88e8fc45525a4d8);
+        
+
+        circle_marker_57e3432e87764e3c9a8c1052ff6b2f0e.bindPopup(popup_8b69be4f2be64bb8ad836f26f54650ad)
+        ;
+
+        
+    
+    
+            var circle_marker_b1a2e052183949009d6ba04982448ec8 = L.circleMarker(
+                [53.33192, -6.215766],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_df83421d084c47cb9c0175af691a1a69);
+        
+    
+        var popup_1cc06e99a7a142cc8a9768577181d0df = L.popup({"maxWidth": "100%"});
+
+        
+            var html_c94cc3a1f7b04727843b28c52c2e00eb = $(`<div id="html_c94cc3a1f7b04727843b28c52c2e00eb" style="width: 100.0%; height: 100.0%;"><b>Local Air 9</b><br>AQI: 0<br>Temp: 0°C<br>Humidity: 0%<br>Quality: better</div>`)[0];
+            popup_1cc06e99a7a142cc8a9768577181d0df.setContent(html_c94cc3a1f7b04727843b28c52c2e00eb);
+        
+
+        circle_marker_b1a2e052183949009d6ba04982448ec8.bindPopup(popup_1cc06e99a7a142cc8a9768577181d0df)
+        ;
+
+        
+    
+    
+            var circle_marker_bc05775bcd434a7693579dae60fb2958 = L.circleMarker(
+                [53.322562, -6.2370145],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_df83421d084c47cb9c0175af691a1a69);
+        
+    
+        var popup_76abc1d4fcf1483a8aa9cd1e2be5fdb3 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_d709656a445844c0924fb50303764225 = $(`<div id="html_d709656a445844c0924fb50303764225" style="width: 100.0%; height: 100.0%;"><b>Local Air 12</b><br>AQI: 0<br>Temp: 0°C<br>Humidity: 0%<br>Quality: better</div>`)[0];
+            popup_76abc1d4fcf1483a8aa9cd1e2be5fdb3.setContent(html_d709656a445844c0924fb50303764225);
+        
+
+        circle_marker_bc05775bcd434a7693579dae60fb2958.bindPopup(popup_76abc1d4fcf1483a8aa9cd1e2be5fdb3)
+        ;
+
+        
+    
+    
+            var circle_marker_8ad8799b7c7c41379b479fba2a6f3fd7 = L.circleMarker(
+                [53.352372, -6.249015],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_df83421d084c47cb9c0175af691a1a69);
+        
+    
+        var popup_8b1146ed5cf2462887c287ba529315f7 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_1f7f0433d4024abb8acea66d308ee196 = $(`<div id="html_1f7f0433d4024abb8acea66d308ee196" style="width: 100.0%; height: 100.0%;"><b>National Air 91</b><br>AQI: 0<br>Temp: 0°C<br>Humidity: 0%<br>Quality: better</div>`)[0];
+            popup_8b1146ed5cf2462887c287ba529315f7.setContent(html_1f7f0433d4024abb8acea66d308ee196);
+        
+
+        circle_marker_8ad8799b7c7c41379b479fba2a6f3fd7.bindPopup(popup_8b1146ed5cf2462887c287ba529315f7)
+        ;
+
+        
+    
+    
+            var circle_marker_d613b737a5ba42b6a4c17f11f36b35ca = L.circleMarker(
+                [53.344201, -6.271563],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_df83421d084c47cb9c0175af691a1a69);
+        
+    
+        var popup_ba7d161aa266414a8b355cb6659e4679 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_3c788bcda482469698cce256ecf3381d = $(`<div id="html_3c788bcda482469698cce256ecf3381d" style="width: 100.0%; height: 100.0%;"><b>National Air 11</b><br>AQI: 0<br>Temp: 0°C<br>Humidity: 0%<br>Quality: better</div>`)[0];
+            popup_ba7d161aa266414a8b355cb6659e4679.setContent(html_3c788bcda482469698cce256ecf3381d);
+        
+
+        circle_marker_d613b737a5ba42b6a4c17f11f36b35ca.bindPopup(popup_ba7d161aa266414a8b355cb6659e4679)
+        ;
+
+        
+    
+    
+            var circle_marker_ef646d8f9f5b488d81b4171ec045b169 = L.circleMarker(
+                [53.337909, -6.281161],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_df83421d084c47cb9c0175af691a1a69);
+        
+    
+        var popup_1c0c00175db3484181d980989f91d9a3 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_586f16cd08a34c34a6fb380b3b1d69cc = $(`<div id="html_586f16cd08a34c34a6fb380b3b1d69cc" style="width: 100.0%; height: 100.0%;"><b>15966</b><br>AQI: 0<br>Temp: 0°C<br>Humidity: 0%<br>Quality: better</div>`)[0];
+            popup_1c0c00175db3484181d980989f91d9a3.setContent(html_586f16cd08a34c34a6fb380b3b1d69cc);
+        
+
+        circle_marker_ef646d8f9f5b488d81b4171ec045b169.bindPopup(popup_1c0c00175db3484181d980989f91d9a3)
+        ;
+
+        
+    
+    
+            var heat_map_c4def4832bd9470c94beda4fe9210925 = L.heatLayer(
+                [[53.369864, -6.258966, 0], [53.36866, -6.149316, 0], [53.390401, -6.264755, 0], [53.346116, -6.321013, 0], [53.323524, -6.247734, 0], [53.370758, -6.325578, 0], [53.346694, -6.272244, 0], [53.357153, -6.270895, 0], [53.357153, -6.270895, 0], [53.346665, -6.272211, 0], [53.369847, -6.258945, 0], [53.3442389, -6.271525, 0], [53.3680667, -6.22785, 0], [53.3644417, -6.3489667, 0], [53.390281, -6.305769, 0], [53.340148, -6.35181, 0], [53.3362889, -6.3090056, 0], [53.3856444, -6.369925, 0], [53.2857556, -6.1318222, 0], [53.2805333, -6.3560444, 0], [53.345707, -6.295775, 0], [53.390398, -6.26506, 0], [53.318902, -6.32176, 0], [53.369894, -6.259124, 0], [53.390433, -6.26527, 0], [53.347863, -6.243785, 0], [53.390542, -6.202395, 0], [53.351671, -6.203778, 0], [53.341938, -6.214116, 0], [53.322029, -6.267154, 0], [53.372904, -6.17939, 0], [53.345053, -6.254344, 0], [53.3699, -6.2591, 0], [53.3687022, -6.2943, 0], [53.33192, -6.215766, 0], [53.357689, -6.287134, 0], [53.343628, -6.270197, 0], [53.318902, -6.32176, 0], [53.369894, -6.259124, 0], [53.390433, -6.26527, 0], [53.356816, -6.256876, 0], [53.333691, -6.350796, 0], [53.337909, -6.281161, 0], [53.33192, -6.215766, 0], [53.322562, -6.2370145, 0], [53.352372, -6.249015, 0], [53.344201, -6.271563, 0], [53.337909, -6.281161, 0]],
+                {"blur": 15, "gradient": {"0.4": "green", "0.6": "yellow", "1": "red"}, "maxZoom": 18, "minOpacity": 0.3, "radius": 25}
+            ).addTo(map_ce63cf2f1f0b49a5893d301a73cfe900);
+        
+</script>

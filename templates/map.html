@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+
+<html lang="en">
+    
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AQI Optimized Route Planner</title>
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+    
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .container {
+            flex: 1;
+            display: flex;
+            overflow: hidden;
+        }
+        
+        #map {
+            flex: 1;
+        }
+        
+        .sidebar {
+            width: 320px;
+            padding: 15px;
+            background-color: #f5f5f5;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .sidebar h1 {
+            margin-top: 0;
+            font-size: 1.5rem;
+        }
+        
+        input, button {
+            margin-bottom: 10px;
+            padding: 8px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        
+        button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        button:hover {
+            background-color: #45a049;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 15px;
+        }
+        
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        
+        th {
+            background-color: #f0f0f0;
+        }
+        
+        .aqi-good {
+            background-color: #009966;
+            color: white;
+        }
+        
+        .aqi-fair {
+            background-color: #ffde33;
+        }
+        
+        .aqi-moderate {
+            background-color: #ff9933;
+        }
+        
+        .aqi-poor {
+            background-color: #cc0033;
+            color: white;
+        }
+        
+        .aqi-very-poor {
+            background-color: #660099;
+            color: white;
+        }
+        
+        .loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 255, 255, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        
+        .loading-content {
+            background-color: white;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+        
+        .spinner {
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #3498db;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 2s linear infinite;
+            margin: 0 auto 10px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .alert {
+            padding: 10px;
+            background-color: #ffcccc;
+            border-left: 5px solid #ff0000;
+            margin-bottom: 15px;
+        }
+        
+        .info {
+            padding: 10px;
+            background-color: #e6f7ff;
+            border-left: 5px solid #1890ff;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="map"></div>
+        
+        <div class="sidebar">
+            <h1>AQI Optimized Route Planner</h1>
+            
+            <div class="controls">
+                <label for="target-distance">Target Walking Distance (meters):</label>
+                <input type="number" id="target-distance" value="5000" min="1000" step="100">
+                
+                <button id="find-route-btn">Find Optimal Route</button>
+                <button id="get-location-btn">Use My Location</button>
+                
+                <p>Or click on the map to set starting point</p>
+            </div>
+            
+            <div id="route-info"></div>
+        </div>
+    </div>
+    
+    <div id="loading" class="loading" style="display: none;">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <p id="loading-message">Finding the optimal route...</p>
+        </div>
+    </div>
+    
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+    
+    <script>
+        // Initialize map
+        const map = L.map('map').setView([53.3498, -6.2603], 13); // Dublin
+        
+        // Add tile layer
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+            subdomains: 'abcd',
+            maxZoom: 19
+        }).addTo(map);
+        
+        // Variables to store map data
+        let userMarker = null;
+        let routeLayer = null;
+        let waypointMarkers = [];
+        const weatherLayer = L.layerGroup().addTo(map);
+    const userLocationLayer = L.layerGroup().addTo(map);
+    const airLayer = L.layerGroup().addTo(map);  // Add to map by default
+    const noiseLayer = L.layerGroup().addTo(map);
+    const roadNetworkLayer = L.layerGroup().addTo(map);
+    const walkingTrailsLayer = L.layerGroup().addTo(map);
+    
+    
+
+    // Configuration
+    const apiKey = 'YOUR_OPENWEATHERMAP_API_KEY';
+    const monitors = {{ monitors|tojson|safe }};
+    const coverageLayer = L.layerGroup().addTo(map);
+        // Show loading indicator
+        function showLoading(message = "Finding the optimal route...") {
+            document.getElementById('loading-message').textContent = message;
+            document.getElementById('loading').style.display = 'flex';
+        }
+        
+        // Hide loading indicator
+        function hideLoading() {
+            document.getElementById('loading').style.display = 'none';
+        }
+        
+        // Show notification in route info panel
+        function showNotification(message, type = 'info') {
+            const alertDiv = document.createElement('div');
+            alertDiv.className = type;
+            alertDiv.textContent = message;
+            
+            const routeInfo = document.getElementById('route-info');
+            routeInfo.insertBefore(alertDiv, routeInfo.firstChild);
+            
+            // Auto-remove after 10 seconds
+            setTimeout(() => {
+                alertDiv.remove();
+            }, 10000);
+        }
+        
+        // Get user's location
+        function getUserLocation() {
+            showLoading("Getting your location...");
+            
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    (position) => {
+                        const lat = position.coords.latitude;
+                        const lon = position.coords.longitude;
+                        updateNearbyGardens(lat, lon);
+                        // Update map view
+                        map.setView([lat, lon], 15);
+                        
+                        // Add marker for user's location
+                        if (userMarker) {
+                            map.removeLayer(userMarker);
+                        }
+                        
+                        userMarker = L.marker([lat, lon])
+                            .addTo(map)
+                            .bindPopup("Your Location")
+                            .openPopup();
+                        
+                        hideLoading();
+                    },
+                    (error) => {
+                        console.error("Error getting location:", error);
+                        showNotification("Could not get your location. Please click on the map to set a starting point.", "alert");
+                        hideLoading();
+                    }
+                );
+            } else {
+                showNotification("Geolocation is not supported by this browser. Please click on the map to set a starting point.", "alert");
+                hideLoading();
+            }
+        }
+        
+        // Find the optimal route
+        async function findOptimalRoute() {
+            if (!userMarker) {
+                showNotification("Please set a starting point by clicking on the map or using the 'Use My Location' button.", "alert");
+                return;
+            }
+            
+            const lat = userMarker.getLatLng().lat;
+            const lon = userMarker.getLatLng().lng;
+            const targetDistance = document.getElementById('target-distance').value;
+            
+            showLoading();
+            
+            try {
+                const response = await fetch('/find_route', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        lat: lat,
+                        lon: lon,
+                        target_distance: parseInt(targetDistance)
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    if (data.is_fallback) {
+                        showNotification("Using a simplified route due to API limitations. The route may not follow actual roads.", "info");
+                    }
+                    
+                    if (data.message) {
+                        showNotification(data.message, "info");
+                    }
+                    
+                    displayRoute(data.route, data.route_data, data.distance, data.duration);
+                } else {
+                    showNotification(data.message || "Error finding route", "alert");
+                }
+            } catch (error) {
+                console.error("Error finding route:", error);
+                showNotification("Failed to find a route. Please try again or choose a different starting point.", "alert");
+            } finally {
+                hideLoading();
+            }
+        }
+        
+        // Display the route on the map
+        function displayRoute(route, routeData, distance, duration) {
+            // Clear existing route and markers
+            clearMap();
+            
+            // Create a polyline for the route
+            routeLayer = L.polyline(route, {
+                color: '#3388ff',
+                weight: 5,
+                opacity: 0.7
+            }).addTo(map);
+            
+            // Add markers for waypoints with AQI and temperature info
+            routeData.forEach((point, index) => {
+                const markerColor = getAQIColor(point.aqi);
+                const isStart = index === 0;
+                const isEnd = index === routeData.length - 1;
+                
+                let markerIcon;
+                
+                if (isStart && isEnd) {
+                    // Start/End point (same location)
+                    markerIcon = L.divIcon({
+                        className: 'custom-marker',
+                        html: `<div style="background-color: #333; color: white; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; border: 2px solid white;">S/E</div>`,
+                        iconSize: [28, 28]
+                    });
+                } else if (isStart) {
+                    // Start point
+                    markerIcon = L.divIcon({
+                        className: 'custom-marker',
+                        html: `<div style="background-color: #333; color: white; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; border: 2px solid white;">S</div>`,
+                        iconSize: [28, 28]
+                    });
+                } else if (isEnd) {
+                    // End point
+                    markerIcon = L.divIcon({
+                        className: 'custom-marker',
+                        html: `<div style="background-color: #333; color: white; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; border: 2px solid white;">E</div>`,
+                        iconSize: [28, 28]
+                    });
+                } else {
+                    // Waypoint
+                    markerIcon = L.divIcon({
+                        className: 'custom-marker',
+                        html: `<div style="background-color: ${markerColor}; width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: ${getAQITextColor(point.aqi)}; font-weight: bold; border: 2px solid white;">${index}</div>`,
+                        iconSize: [24, 24]
+                    });
+                }
+                
+                const marker = L.marker([point.lat, point.lon], { icon: markerIcon })
+                    .addTo(map)
+                    .bindPopup(createWaypointPopup(point, index));
+                
+                waypointMarkers.push(marker);
+            });
+            
+            // Zoom to fit the route
+            map.fitBounds(routeLayer.getBounds());
+            
+            // Display route information in the sidebar
+            displayRouteInfo(routeData, distance, duration);
+        }
+        
+        // Create popup content for waypoint
+        function createWaypointPopup(point, index) {
+            let html = `<div style="min-width: 200px;">`;
+            html += `<h3 style="margin-top: 0;">Point ${index}</h3>`;
+            
+            if (point.aqi !== null && point.aqi !== undefined) {
+                html += `<div class="metric">
+                    <div class="metric-title">AQI: <span style="background-color: ${getAQIColor(point.aqi)}; color: ${getAQITextColor(point.aqi)}; padding: 2px 5px; border-radius: 3px;">${point.aqi} - ${getAQIDescription(point.aqi)}</span></div>
+                </div>`;
+            } else {
+                html += `<div class="metric">
+                    <div class="metric-title">AQI: <span style="padding: 2px 5px; border-radius: 3px;">Unknown</span></div>
+                </div>`;
+            }
+            
+            if (point.temp !== null && point.temp !== undefined) {
+                html += `<div class="metric">
+                    <div class="metric-title">Temperature:</div>
+                    <div class="metric-value">${point.temp.toFixed(1)}°C</div>
+                </div>`;
+            } else {
+                html += `<div class="metric">
+                    <div class="metric-title">Temperature:</div>
+                    <div class="metric-value">Unknown</div>
+                </div>`;
+            }
+            
+            if (point.components) {
+                html += `<div class="metric">
+                    <div class="metric-title">Air Quality Components:</div>
+                    <table style="width: 100%; font-size: 0.9em;">
+                        <tr>
+                            <td>PM2.5:</td>
+                            <td>${point.components.pm2_5.toFixed(2)} µg/m³</td>
+                        </tr>
+                        <tr>
+                            <td>PM10:</td>
+                            <td>${point.components.pm10.toFixed(2)} µg/m³</td>
+                        </tr>
+                        <tr>
+                            <td>NO₂:</td>
+                            <td>${point.components.no2.toFixed(2)} µg/m³</td>
+                        </tr>
+                        <tr>
+                            <td>O₃:</td>
+                            <td>${point.components.o3.toFixed(2)} µg/m³</td>
+                        </tr>
+                        <tr>
+                            <td>CO:</td>
+                            <td>${point.components.co.toFixed(2)} µg/m³</td>
+                        </tr>
+                    </table>
+                </div>`;
+            }
+            
+            html += `</div>`;
+            return html;
+        }
+        
+        // Get color based on AQI value
+        function getAQIColor(aqi) {
+            switch (aqi) {
+                case 1: return '#009966'; // Good
+                case 2: return '#ffde33'; // Fair
+                case 3: return '#ff9933'; // Moderate
+                case 4: return '#cc0033'; // Poor
+                case 5: return '#660099'; // Very Poor
+                default: return '#999999'; // Unknown
+            }
+        }
+        
+        // Get text color for AQI (for contrast)
+        function getAQITextColor(aqi) {
+            switch (aqi) {
+                case 1: return '#ffffff'; // White text on dark green
+                case 2: return '#000000'; // Black text on yellow
+                case 3: return '#000000'; // Black text on orange
+                case 4: return '#ffffff'; // White text on red
+                case 5: return '#ffffff'; // White text on purple
+                default: return '#000000'; // Black text on gray
+            }
+        }
+        
+        // Get AQI description
+        function getAQIDescription(aqi) {
+            switch (aqi) {
+                case 1: return 'Good';
+                case 2: return 'Fair';
+                case 3: return 'Moderate';
+                case 4: return 'Poor';
+                case 5: return 'Very Poor';
+                default: return 'Unknown';
+            }
+        }
+        
+        // Display route information in the sidebar
+        function displayRouteInfo(routeData, distance, duration) {
+            // Calculate average AQI and temperature
+            const validAqi = routeData.filter(p => p.aqi !== null).map(p => p.aqi);
+            const avgAqi = validAqi.length > 0 
+                ? validAqi.reduce((sum, aqi) => sum + aqi, 0) / validAqi.length 
+                : 'Unknown';
+            
+            const validTemp = routeData.filter(p => p.temp !== null).map(p => p.temp);
+            const avgTemp = validTemp.length > 0 
+                ? validTemp.reduce((sum, temp) => sum + temp, 0) / validTemp.length 
+                : 'Unknown';
+            
+            // Format duration in minutes and seconds
+            const minutes = Math.floor(duration / 60);
+            const seconds = Math.round(duration % 60);
+            
+            let html = '<div class="route-summary">';
+            
+            // Summary section
+            html += `<h2>Route Summary</h2>
+                <table>
+                    <tr>
+                        <td><strong>Total Distance:</strong></td>
+                        <td>${(distance / 1000).toFixed(2)} km</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Estimated Time:</strong></td>
+                        <td>${minutes} minutes ${seconds} seconds</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Average AQI:</strong></td>
+                        <td style="background-color: ${getAQIColor(Math.round(avgAqi))}; color: ${getAQITextColor(Math.round(avgAqi))};">
+                            ${typeof avgAqi === 'number' ? avgAqi.toFixed(1) : avgAqi} 
+                            (${typeof avgAqi === 'number' ? getAQIDescription(Math.round(avgAqi)) : 'Unknown'})
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Average Temperature:</strong></td>
+                        <td>${typeof avgTemp === 'number' ? avgTemp.toFixed(1) + '°C' : avgTemp}</td>
+                    </tr>
+                </table>`;
+            
+            // Waypoint details
+            html += '<h2>Waypoint Details</h2>';
+            html += '<table>';
+            html += '<tr><th>Point</th><th>AQI</th><th>Temp</th></tr>';
+            
+            routeData.forEach((point, index) => {
+                html += `<tr>
+                    <td>${index}</td>
+                    <td style="background-color: ${getAQIColor(point.aqi)}; color: ${getAQITextColor(point.aqi)};">
+                        ${point.aqi !== null ? point.aqi + ' - ' + getAQIDescription(point.aqi) : 'Unknown'}
+                    </td>
+                    <td>${point.temp !== null ? point.temp.toFixed(1) + '°C' : 'Unknown'}</td>
+                </tr>`;
+            });
+            
+            html += '</table>';
+            
+            // AQI explanation
+            html += `<h2>Air Quality Index (AQI) Explanation</h2>
+                <table>
+                    <tr><th>AQI</th><th>Level</th><th>Health Implication</th></tr>
+                    <tr class="aqi-good"><td>1</td><td>Good</td><td>Air quality is satisfactory, poses little or no risk</td></tr>
+                    <tr class="aqi-fair"><td>2</td><td>Fair</td><td>Acceptable air quality, moderate concern for sensitive individuals</td></tr>
+                    <tr class="aqi-moderate"><td>3</td><td>Moderate</td><td>May cause health effects for sensitive groups</td></tr>
+                    <tr class="aqi-poor"><td>4</td><td>Poor</td><td>Health effects for everyone, more serious for sensitive groups</td></tr>
+                    <tr class="aqi-very-poor"><td>5</td><td>Very Poor</td><td>Health warnings of emergency conditions for all</td></tr>
+                </table>`;
+            
+            html += '</div>';
+            
+            document.getElementById('route-info').innerHTML = html;
+        }
+        function calculateDistance(lat1, lon1, lat2, lon2) {
+    const R = 6371000; // Earth's radius in meters
+    const dLat = (lat2 - lat1) * Math.PI / 180;
+    const dLon = (lon2 - lon1) * Math.PI / 180;
+    const a = Math.sin(dLat/2) * Math.sin(dLat/2) +
+              Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * 
+              Math.sin(dLon/2) * Math.sin(dLon/2);
+    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+    return R * c;
+}
+    // Icons
+    const airIcon = L.icon({
+        iconUrl: 'https://cdn-icons-png.flaticon.com/512/1673/1673221.png',
+        iconSize: [25, 25]
+    });
+    const noiseIcon = L.icon({
+        iconUrl: 'https://cdn-icons-png.flaticon.com/512/2043/2043925.png',
+        iconSize: [25, 25]
+    });
+
+    // Add sensor markers
+    monitors.forEach(monitor => {
+        if (monitor.latitude && monitor.longitude && monitor.serial_number) {
+            const lat = parseFloat(monitor.latitude);
+            const lng = parseFloat(monitor.longitude);
+            
+            if (isNaN(lat) || isNaN(lng)) return;
+
+            const marker = L.marker([lat, lng], {
+                icon: monitor.label.toLowerCase().includes('air') ? airIcon : noiseIcon
+            }).bindPopup('<div class="loading-spinner"></div> Loading data...');
+
+            marker.on('click', async () => {
+                try {
+                    const now = Math.floor(Date.now() / 1000);
+                    const endpoint = monitor.label.toLowerCase().includes('air') 
+                                   ? 'hourly-averages' 
+                                   : 'noise-averages';
+                    
+                    const response = await fetch(`/api/sensor-proxy`, {
+                        method: 'POST',
+                        headers: {'Content-Type': 'application/json'},
+                        body: JSON.stringify({
+                            endpoint: endpoint,
+                            serial: monitor.serial_number,
+                            start: now - 86400,
+                            end: now
+                        })
+                    });
+                    
+                    if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                    const data = await response.json();
+                    
+                    if (!data || data.length === 0) throw new Error('No data available');
+
+                    const latest = data[0]?.laeq || 'N/A';
+                    const average = (data.reduce((a, b) => a + b.laeq, 0) / data.length).toFixed(1);
+
+                    marker.setPopupContent(`
+                        <b>${monitor.label}</b><br>
+                        <div class="sensor-reading">
+                            <span class="value">${latest}</span> 
+                            <span class="unit">${endpoint === 'hourly-averages' ? 'AQI' : 'dB'}</span>
+                        </div>
+                        <small>24h Average: ${average}</small>
+                    `);
+
+                } catch (error) {
+                    console.error('Fetch error:', error);
+                    marker.setPopupContent(`Error loading data: ${error.message}`);
+                }
+            });
+
+            (monitor.label.toLowerCase().includes('air') ? airLayer : noiseLayer).addLayer(marker);
+        }
+    });
+    
+
+// Add walking trails styling configuration
+const trailStyle = {
+    color: '#800080',  // Purple color
+    weight: 4,
+    opacity: 0.7,
+    dashArray: '5,5'   // Dashed line style
+};
+
+// Function to load walking trails
+function loadWalkingTrails() {
+    fetch('/api/walking-trails')
+        .then(response => response.json())
+        .then(data => {
+            L.geoJSON(data, {
+                style: trailStyle,
+                onEachFeature: function(feature, layer) {
+                    if (feature.properties.TrailName) {
+                        layer.bindPopup(`
+                            <b>${feature.properties.TrailName}</b><br>
+                            Length: ${feature.properties.Length}<br>
+                            Grade: ${feature.properties.Grade}<br>
+                            Surface: ${feature.properties.SurfaceTyp}
+                        `);
+                    }
+                }
+            }).addTo(walkingTrailsLayer);
+        })
+        .catch(error => console.error('Error loading walking trails:', error));
+}
+loadWalkingTrails();
+
+        // Clear existing route and markers
+        function clearMap() {
+            if (routeLayer) {
+                map.removeLayer(routeLayer);
+                routeLayer = null;
+            }
+            
+            waypointMarkers.forEach(marker => {
+                map.removeLayer(marker);
+            });
+            
+            waypointMarkers = [];
+        }
+        function addCoverageCircles() {
+    // Clear existing circles
+    coverageLayer.clearLayers();
+    
+    // Filter only noise monitors with valid coordinates
+    const noiseMonitors = monitors.filter(m => 
+        m.latitude && m.longitude && 
+        !m.label.toLowerCase().includes('air') &&
+        !isNaN(parseFloat(m.latitude)) && 
+        !isNaN(parseFloat(m.longitude))
+    );
+    
+    // Calculate distances between monitors to determine radii
+    const monitorCoords = noiseMonitors.map(m => ({
+        lat: parseFloat(m.latitude),
+        lng: parseFloat(m.longitude)
+    }));
+    
+    // Calculate radius for each monitor (half the distance to nearest neighbor)
+    const monitorRadii = monitorCoords.map((coord, index) => {
+        let minDistance = Infinity;
+        for (let i = 0; i < monitorCoords.length; i++) {
+            if (i !== index) {
+                const distance = calculateDistance(
+                    coord.lat, coord.lng,
+                    monitorCoords[i].lat, monitorCoords[i].lng
+                );
+                minDistance = Math.min(minDistance, distance);
+            }
+        }
+        // Return half the distance to nearest neighbor, with min/max bounds
+        return Math.min(Math.max(minDistance / 2, 300), 1500);
+    });
+    
+    // Create circles for each noise monitor
+    noiseMonitors.forEach((monitor, index) => {
+        const lat = parseFloat(monitor.latitude);
+        const lng = parseFloat(monitor.longitude);
+        const radius = monitorRadii[index];
+        
+        // Create circle with translucent green styling
+        L.circle([lat, lng], {
+            radius: radius,
+            color: '#3CB043',       // Green border
+            weight: 1,              // Thin border
+            fillColor: '#3CB043',   // Green fill
+            fillOpacity: 0.2,       // Translucent
+            interactive: true      // Don't capture mouse events
+        }).addTo(coverageLayer);
+    });
+}
+const gardenIcon = L.icon({
+    iconUrl: 'https://cdn-icons-png.flaticon.com/512/619/619010.png',
+    iconSize: [30, 30]
+});
+
+let gardenMarkers = [];
+
+function updateNearbyGardens(lat, lon) {
+    // Clear existing garden markers
+    gardenMarkers.forEach(marker => map.removeLayer(marker));
+    gardenMarkers = [];
+
+    // Fetch nearby gardens
+    fetch(`/get-nearby-gardens?lat=${lat}&lon=${lon}`)
+        .then(res => res.json())
+        .then(gardens => {
+            gardens.forEach(garden => {
+                const marker = L.marker([garden.lat, garden.lon], {icon: gardenIcon})
+                    .bindPopup(`
+                        <b>${garden.name}</b><br>
+                        ${garden.address}<br>
+                        ${garden.distance}m away
+                    `)
+                    .addTo(map);
+                gardenMarkers.push(marker);
+            });
+            
+            if(gardens.length > 0) {
+                const group = L.featureGroup(gardenMarkers);
+                map.fitBounds(group.getBounds().pad(0.1));
+            }
+        });
+}
+// Call this function after loading monitors
+addCoverageCircles();
+        // Handle click on map to set user location
+        map.on('click', (e) => {
+            const lat = e.latlng.lat;
+            const lng = e.latlng.lng;
+            updateNearbyGardens(lat, lon);
+            // Update or create user marker
+            if (userMarker) {
+                map.removeLayer(userMarker);
+            }
+            
+            userMarker = L.marker([lat, lng])
+                .addTo(map)
+                .bindPopup("Your Selected Location")
+                .openPopup();
+        });
+        
+        // Add event listeners
+        document.getElementById('find-route-btn').addEventListener('click', findOptimalRoute);
+        document.getElementById('get-location-btn').addEventListener('click', getUserLocation);
+        
+        // Try to get user's location when the page loads
+        getUserLocation();
+    </script>
+</body>
+</html>

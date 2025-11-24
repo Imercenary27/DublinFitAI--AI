@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Environmental Quality Predictor</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+    <style>
+        #map { height: 500px; margin: 20px 0; }
+        .prediction-card {
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            background: #f8f9fa;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Environmental Quality Prediction</h1>
+        <div id="map"></div>
+        
+        <div class="input-group">
+            <button onclick="getLocation()">Use Current Location</button>
+            <input type="number" step="0.000001" id="lat" placeholder="Latitude">
+            <input type="number" step="0.000001" id="lon" placeholder="Longitude">
+            <button onclick="predictQuality()">Predict</button>
+        </div>
+        
+        <div id="predictions"></div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+    <script>
+        const map = L.map('map').setView([53.3498, -6.2603], 13);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+        let marker;
+
+        async function predictQuality() {
+            const lat = document.getElementById('lat').value;
+            const lon = document.getElementById('lon').value;
+            
+            const response = await fetch('/predict', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ lat, lon })
+            });
+            
+            const result = await response.json();
+            displayPrediction(result);
+        }
+
+        function displayPrediction(data) {
+            const qualityLabels = {
+                'good': '✅ Good Air Quality',
+                'better': '⚠️ Moderate Air Quality', 
+                'bad': '❌ Poor Air Quality'
+            };
+            
+            const html = `
+                <div class="prediction-card">
+                    <h3>${qualityLabels[data.prediction]}</h3>
+                    <p>AQI Index: ${data.features.aqi}</p>
+                    <p>Temperature: ${data.features.temp}°C</p>
+                    <p>Humidity: ${data.features.humidity}%</p>
+                    <p>Noise Level: ${data.features.noise.toFixed(1)} dB</p>
+                </div>
+            `;
+            
+            document.getElementById('predictions').innerHTML = html;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+[ 
+{
+    "serial_number": "10.1.1.1",
+    "label": "Noise 1",
+    "location": "Drumcondra Library",
+    "latitude": "53.369864",
+    "longitude": "-6.258966",
+    "last_calibrated": "2018-08-29"
+},
+{
+    "serial_number": "01749",
+    "label": "Noise 2",
+    "location": "Bull Island",
+    "latitude": "53.36866",
+    "longitude": "-6.149316",
+    "last_calibrated": "2023-03-13"
+},
+{
+    "serial_number": "10118",
+    "label": "Noise 4",
+    "location": "Ballymun",
+    "latitude": "53.390401",
+    "longitude": "-6.264755",
+    "last_calibrated": "2023-03-01"
+},
+{
+    "serial_number": "01548",
+    "label": "Noise 5",
+    "location": "DCC Rowing Club",
+    "latitude": "53.346116",
+    "longitude": "-6.321013",
+    "last_calibrated": "2023-02-21"
+},
+{
+    "serial_number": "10.1.1.7",
+    "label": "Noise 7",
+    "location": "Woodstock Gardens",
+    "latitude": "53.323524",
+    "longitude": "-6.247734",
+    "last_calibrated": "2021-01-20"
+},
+{
+    "serial_number": "01870",
+    "label": "Noise 8",
+    "location": "Navan Road",
+    "latitude": "53.370758",
+    "longitude": "-6.325578",
+    "last_calibrated": "2023-08-22"
+},
+{
+    "serial_number": "10.1.1.11",
+    "label": "Noise 11",
+    "location": "Chancery Park ",
+    "latitude": "53.346694",
+    "longitude": "-6.272244",
+    "last_calibrated": "2021-01-28"
+},
+{
+    "serial_number": "10.1.1.12",
+    "label": "Noise 12",
+    "location": "Blessington Basin",
+    "latitude": "53.357153",
+    "longitude": "-6.270895",
+    "last_calibrated": "2021-02-01"
+},
+{
+    "serial_number": "01535",
+    "label": "Noise 16",
+    "location": "Blessington Basin Temp replacement",
+    "latitude": "53.357153",
+    "longitude": "-6.270895",
+    "last_calibrated": "2022-03-24"
+},
+{
+    "serial_number": "01529",
+    "label": "Noise 18",
+    "location": "Chancery Park Temp Replacement",
+    "latitude": "53.346665",
+    "longitude": "-6.272211",
+    "last_calibrated": "2022-03-21"
+},
+{
+    "serial_number": "01530",
+    "label": "Noise 19 Spare",
+    "location": "In Office",
+    "latitude": "",
+    "longitude": "",
+    "last_calibrated": "2022-03-22"
+},
+{
+    "serial_number": "01528",
+    "label": "Noise 20",
+    "location": "Drumcondra Temp Replacement",
+    "latitude": "53.369847",
+    "longitude": "-6.258945",
+    "last_calibrated": "2022-03-21"
+} 
+]

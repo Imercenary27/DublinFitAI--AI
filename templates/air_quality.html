@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Air Quality Predictor</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+    <!-- Remove duplicate scripts from head section -->
+    <style>
+        #map { height: 600px; }
+        .dashboard {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 20px;
+            padding: 20px;
+        }
+        .stats-panel {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 8px;
+        }
+        .prediction-graph {
+            height: 400px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <div class="stats-panel">
+            <h2>Air Quality Predictions</h2>
+            <div id="current-aqi"></div>
+            <div id="predictions-chart" class="prediction-graph"></div>
+        </div>
+        <div id="map"></div>
+    </div>
+
+    <!-- Load scripts in proper order -->
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet.heat/dist/leaflet-heat.js"></script>
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    
+    <script>
+        let map = L.map('map').setView([53.3498, -6.2603], 13);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+        let marker;
+        let heatLayer = null;
+
+        // Get user location
+        navigator.geolocation.getCurrentPosition(position => {
+            const lat = position.coords.latitude;
+            const lon = position.coords.longitude;
+            
+            // Update map view
+            map.setView([lat, lon], 13);
+            
+            // Add marker
+            if(marker) map.removeLayer(marker);
+            marker = L.marker([lat, lon]).addTo(map);
+            
+            // Get predictions
+            fetch('/predict-air-quality', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ lat, lon })
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('API request failed');
+                }
+                return response.json();
+            })
+            .then(data => {
+                console.log("Received data:", data);
+                
+                if (data.error) {
+                    throw new Error(data.error);
+                }
+                
+                // Convert timestamp strings to Date objects
+                data.timestamps = data.timestamps.map(ts => new Date(ts));
+                
+                updatePredictions(data);
+                updateMapOverlay(data);
+            })
+            .catch(error => {
+                console.error("Error fetching predictions:", error);
+                document.getElementById('predictions-chart').innerHTML = 
+                    `<div style="color:red;padding:20px;">Error: ${error.message}</div>`;
+            });
+        });
+
+        function updatePredictions(data) {
+            const trace = {
+                x: data.timestamps,
+                y: data.predictions,
+                mode: 'lines+markers',
+                name: 'AQI Prediction'
+            };
+            
+            Plotly.newPlot('predictions-chart', [trace], {
+                title: '24-Hour Air Quality Forecast',
+                xaxis: { title: 'Time' },
+                yaxis: { title: 'Predicted AQI' }
+            });
+        }
+
+        function updateMapOverlay(data) {
+            // Remove existing heat layer if it exists
+            if (heatLayer) {
+                map.removeLayer(heatLayer);
+            }
+            
+            // Create heatmap data
+            const heatData = data.predictions.map((aqi, i) => [
+                marker.getLatLng().lat + Math.random()*0.01 - 0.005,
+                marker.getLatLng().lng + Math.random()*0.01 - 0.005,
+                aqi  // Intensity value
+            ]);
+            
+            // Add heatmap with proper color gradient for AQI values (1-5)
+            heatLayer = L.heatLayer(heatData, {
+                radius: 25,
+                blur: 15,
+                maxZoom: 17,
+                gradient: {0.2: 'blue', 0.4: 'lime', 0.6: 'yellow', 0.8: 'orange', 1: 'red'}
+            }).addTo(map);
+        }
+    </script>
+</body>
+</html>
